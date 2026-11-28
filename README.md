@@ -86,7 +86,11 @@ Once a day, the Canary workflow (`.github/workflows/canary.yml`) checks the page
 
 Pushes to `main` run the tests, then GitHub Actions ([`deploy.yml`](.github/workflows/deploy.yml)) uploads the page and clears the CloudFront cache. To redeploy without a code change, use "Run workflow" on the Actions tab.
 
-The workflow signs in to AWS with GitHub OIDC, using the IAM role `GitHubDeployI5Client` in the `AWS_ROLE_ARN` repo variable. It can only write `projects/i5/` in the website bucket and invalidate the CloudFront distribution.
+The workflow signs in to AWS with GitHub OIDC, using the IAM role `GitHubDeployI5Client` in the `AWS_ROLE_ARN` repo variable. It can only write `projects/i5/` in the website bucket and invalidate the CloudFront distribution, whose ID is in the `CLOUDFRONT_DISTRIBUTION_ID` repo variable.
+
+## Run your own copy
+
+Follow the [shared steps](https://github.com/andrewmacheret/andrewmacheret.com#running-your-own-copy-of-a-project) for hosting and the deploy workflow. The I-5 API answers any site, so a copy can keep using it. To use your own [i5-server-lambdas](https://github.com/andrewmacheret/i5-server-lambdas#run-your-own-copy) instead, change the default URL in `src/web/api.ts` and `API_URL` in the deploy workflow, which its smoke test uses.
 
 ## Built with LLM tools
 
