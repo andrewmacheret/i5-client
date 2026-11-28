@@ -4,6 +4,8 @@
 
 [![Test and deploy](https://github.com/andrewmacheret/i5-client/actions/workflows/deploy.yml/badge.svg)](https://github.com/andrewmacheret/i5-client/actions/workflows/deploy.yml) [![Canary](https://github.com/andrewmacheret/i5-client/actions/workflows/canary.yml/badge.svg)](https://github.com/andrewmacheret/i5-client/actions/workflows/canary.yml) [![License](https://img.shields.io/badge/license-MIT-lightgray.svg)](https://github.com/andrewmacheret/i5-client/blob/main/LICENSE.md)
 
+**See also:** [Mac menu bar app](https://github.com/andrewmacheret/i5-macos-menubar) · [Android widget](https://github.com/andrewmacheret/i5-android) · [Server](https://github.com/andrewmacheret/i5-server-lambdas)
+
 A web page that shows which way Seattle's I-5 express lanes are running right now, and whether they're open at all. It also serves a live badge that any site or README can show:
 
 [![I-5 express lanes status](https://i5.andrewmacheret.com/badge.svg)](https://andrewmacheret.com/projects/i5/)
