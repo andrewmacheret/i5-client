@@ -151,6 +151,31 @@ describe('the page', () => {
     expect(text).toContain('No changes coming up.');
   });
 
+  it('shows an incident first, with when it was reported', () => {
+    const f = fixture('confident');
+    const p = f.status.published!;
+    const incident = {
+      title: 'Collision',
+      detail: 'On the I-5 southbound express lanes just north of Mercer St (MP 168) there is a collision blocking the left lane.',
+      start: f.at - 20 * 60_000,
+      link: 'https://wsdot.com/Travel/Real-time/Map/?featureid=728094&featuretype=alert',
+    };
+    const { text, html } = render({ ...f.status, published: { ...p, incidents: [incident] } }, f.at);
+    expect(text).toContain('Collision On the I-5 southbound express lanes just north of Mercer St (MP 168) there is a collision blocking the left lane. Reported 2:40 PM.');
+    expect(html.indexOf('Collision')).toBeLessThan(html.indexOf('Reduced to two lanes at night'));
+    expect(html).toContain('featureid=728094');
+  });
+
+  it('lists each alert once under Sources', () => {
+    const f = fixture('confident');
+    const p = f.status.published!;
+    const link = p.alerts[0].link!;
+    const notices = p.notices.map((n) => (n.source === 'page' ? { ...n, link } : n));
+    const { html } = render({ ...f.status, published: { ...p, notices } }, f.at);
+    const sources = html.slice(html.indexOf('class="sources"'));
+    expect(sources.split(link.replaceAll('&', '&amp;')).length - 1).toBe(1);
+  });
+
   it('lists up to 20 times per notice and folds the rest behind …', () => {
     const f = fixture('confident');
     const p = f.status.published!;
