@@ -161,17 +161,24 @@ const ICONS: Record<Notice['kind'], 'closed' | 'warning' | 'moon' | 'old'> = {
   other: 'old',
 };
 
-/** Notices in effect now or starting later today */
+/** Incidents like collisions, then notices in effect now or starting later today */
 function Notices({ snap }: { snap: Snapshot }) {
   const notices = snap.status.published?.notices ?? [];
+  const incidents = snap.status.published?.incidents ?? [];
   const endOfToday = Seattle.startOfDay(Seattle.addDays(snap.today, 1));
   const items = notices.flatMap((n) => {
     const span = n.spans.find((s) => s.start !== null && s.start < endOfToday && (s.end === null || s.end > snap.now));
     return span ? [{ n, start: span.start!, end: span.end }] : [];
   });
-  if (!items.length) return null;
+  if (!items.length && !incidents.length) return null;
   return (
     <div className="notices">
+      {incidents.map((i) => (
+        <Callout key={`${i.link}-${i.detail}`} tone="warn" icon="warning" title={i.title} link={i.link}>
+          {i.detail}
+          {i.start !== null && ` Reported ${Format.when(i.start, snap.now)}.`}
+        </Callout>
+      ))}
       {items.map(({ n, start, end }) => {
         const until = end === null ? 'with no end given' : `until ${Format.when(end, snap.now)}`;
         const text = start <= snap.now ? `Now ${until}.` : `From ${Format.clock(start)} ${until}.`;
@@ -381,12 +388,13 @@ function RegularSchedule({ snap }: { snap: Snapshot }) {
 
 function Sources({ snap }: { snap: Snapshot }) {
   const p = snap.status.published;
-  const seen = new Set<string>([SOURCES.expressLanes]);
+  const alerts = (p?.alerts ?? []).filter((a) => a.link);
+  // A page notice can carry an alert's link, and the alert is listed below
+  const seen = new Set<string>([SOURCES.expressLanes, ...alerts.map((a) => a.link!)]);
   const links = (p?.notices ?? [])
     .filter((n) => n.source === 'page')
     .map((n) => n.link)
     .filter((l): l is string => l !== null && !seen.has(l) && Boolean(seen.add(l)));
-  const alerts = (p?.alerts ?? []).filter((a) => a.link);
   return (
     <Card title="Sources">
       <ul className="sources">
