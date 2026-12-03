@@ -8,9 +8,9 @@
 
 A web page that shows which way Seattle's I-5 express lanes are running right now, and whether they're open at all. It also serves a live badge that any site or README can show:
 
-[![I-5 express lanes status](https://i5.andrewmacheret.com/badge.svg)](https://andrewmacheret.com/projects/i5/)
+[![I-5 express lanes status](https://i5.andrewmacheret.com/badge.svg)](https://andrewmacheret.com/projects/i5)
 
-Live at [andrewmacheret.com/projects/i5](https://andrewmacheret.com/projects/i5/).
+Live at [andrewmacheret.com/projects/i5](https://andrewmacheret.com/projects/i5).
 
 It's the web version of [i5-macos-menubar](https://github.com/andrewmacheret/i5-macos-menubar) and [i5-android](https://github.com/andrewmacheret/i5-android). The schedule comes from [i5-server-lambdas](https://github.com/andrewmacheret/i5-server-lambdas), which reads WSDOT's page and highway alerts with two AI models and works out the timeline. This page only draws it.
 
@@ -39,14 +39,14 @@ The page updates itself every 15 seconds and asks the server for new data every 
 
 There are no notifications or home screen icon. Use the Mac or Android app for those.
 
-To see the page at another moment, add `?now=` with a time, like [`?now=2026-11-26T10:00-08:00`](https://andrewmacheret.com/projects/i5/?now=2026-11-26T10:00-08:00) for Thanksgiving morning. It uses the server's current timeline, which covers about two weeks.
+To see the page at another moment, add `?now=` with a time, like [`?now=2026-11-26T10:00-08:00`](https://andrewmacheret.com/projects/i5?now=2026-11-26T10:00-08:00) for Thanksgiving morning. It uses the server's current timeline, which covers about two weeks.
 
 ## Badge
 
 Put this in a README or web page:
 
 ```markdown
-[![I-5 express lanes status](https://i5.andrewmacheret.com/badge.svg)](https://andrewmacheret.com/projects/i5/)
+[![I-5 express lanes status](https://i5.andrewmacheret.com/badge.svg)](https://andrewmacheret.com/projects/i5)
 ```
 
 The page's "Badge for your site" section builds it with other styles. The options are in [i5-server-lambdas](https://github.com/andrewmacheret/i5-server-lambdas#badge).

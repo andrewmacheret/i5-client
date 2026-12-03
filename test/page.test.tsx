@@ -29,7 +29,7 @@ function render(status: ServerStatus | null, at: number, extra: { loadError?: st
       preview={false}
       onRefresh={() => {}}
       apiUrl="https://i5.andrewmacheret.com"
-      pageUrl="https://andrewmacheret.com/projects/i5/"
+      pageUrl="https://andrewmacheret.com/projects/i5"
     />,
   );
   // Plain text, for checking what a reader sees
