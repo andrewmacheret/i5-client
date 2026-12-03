@@ -55,6 +55,12 @@ jobs:
         with:
           role-to-assume: ${{ vars.AWS_ROLE_ARN }}
           aws-region: us-east-1
+      # The page is served at /projects/i5 without a trailing slash, so relative URLs
+      # need a base to stay in this folder. Added here rather than in the HTML so local dev still works.
+      - name: Add base URL
+        run: |
+          sed -i '0,/<head>/s||<head>\n<base href="/projects/i5/">|' dist/index.html
+          grep -L '<base href="/projects/i5/">' dist/index.html | (! grep .)
       # Everything under projects/i5 comes from this repo, so --delete is safe.
       # Files in assets/ have a content hash in their name, so they can be cached forever.
       - name: Upload website
@@ -69,5 +75,5 @@ jobs:
             --paths '/projects/i5/*'
       - name: Smoke test
         run: |
-          curl -sSf https://andrewmacheret.com/projects/i5/ | grep -q 'I-5 Express Lanes'
+          curl -sSfL https://andrewmacheret.com/projects/i5/ | grep -q 'I-5 Express Lanes'
           curl -sSf "$API_URL/status" | jq -e '.published.segments | length > 0'
