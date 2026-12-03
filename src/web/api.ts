@@ -7,7 +7,7 @@ export const API_URL = (
   params.get('api') ?? (import.meta.env.DEV ? 'http://localhost:8787' : 'https://i5.andrewmacheret.com')
 ).replace(/\/$/, '');
 
-export const PAGE_URL = 'https://andrewmacheret.com/projects/i5/';
+export const PAGE_URL = 'https://andrewmacheret.com/projects/i5';
 
 // v2 since the server started sending a timeline, so copies in the old shape are never read
 const SAVED_KEY = 'i5-status-v2';

@@ -75,5 +75,5 @@ jobs:
             --paths '/projects/i5/*'
       - name: Smoke test
         run: |
-          curl -sSfL https://andrewmacheret.com/projects/i5/ | grep -q 'I-5 Express Lanes'
+          curl -sSf https://andrewmacheret.com/projects/i5 | grep -q 'I-5 Express Lanes'
           curl -sSf "$API_URL/status" | jq -e '.published.segments | length > 0'

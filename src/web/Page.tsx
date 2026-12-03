@@ -48,7 +48,7 @@ export function Page({ snap, loaded, loadError, refreshing, preview, onRefresh, 
 
       {preview && (
         <p className="preview-note">
-          Showing {Format.shortDate(snap.now)} at {Format.clock(snap.now)}, not now. <a href="./">Back to now</a>
+          Showing {Format.shortDate(snap.now)} at {Format.clock(snap.now)}, not now. <a href={location.pathname}>Back to now</a>
         </p>
       )}
       <StatusCard snap={snap} loading={loaded === null} />
