@@ -439,6 +439,20 @@ function liveText(snap: Snapshot): string | null {
   return `WSDOT's sensors at ${Format.clock(live.at)}: ${what} through the express lanes.`;
 }
 
+/** When the server last checked WSDOT, also shown on the log page */
+export function wsdotCheck(snap: Snapshot, loaded: boolean): { text: string; warn: boolean } {
+  const { fetchedAt, checkedAt, error, published } = snap.status;
+  if (!loaded) return { text: 'Loading…', warn: false };
+  if (fetchedAt !== null && error === null) return { text: `Checked WSDOT at ${Format.when(fetchedAt, snap.now)}`, warn: false };
+  if (fetchedAt !== null) {
+    return {
+      text: `WSDOT didn't answer at ${Format.clock(checkedAt ?? snap.now)}. Using what it said at ${Format.when(fetchedAt, snap.now)}.`,
+      warn: true,
+    };
+  }
+  return { text: published ? "The server hasn't read WSDOT's page yet." : "The server hasn't published a schedule yet.", warn: true };
+}
+
 function DataStatus({
   snap,
   loaded,
@@ -452,24 +466,17 @@ function DataStatus({
   refreshing: boolean;
   onRefresh: () => void;
 }) {
-  const { fetchedAt, checkedAt, error, published } = snap.status;
-  let text: string;
-  let warn = false;
-  if (!loaded) text = 'Loading…';
-  else if (fetchedAt !== null && error === null) text = `Checked WSDOT at ${Format.when(fetchedAt, snap.now)}`;
-  else if (fetchedAt !== null) {
-    text = `WSDOT didn't answer at ${Format.clock(checkedAt ?? snap.now)}. Using what it said at ${Format.when(fetchedAt, snap.now)}.`;
-    warn = true;
-  } else {
-    text = published ? "The server hasn't read WSDOT's page yet." : "The server hasn't published a schedule yet.";
-    warn = true;
-  }
+  const { text, warn } = wsdotCheck(snap, loaded !== null);
   const reading = readingText(snap);
   const live = liveText(snap);
   return (
     <div className="data-status">
       <div>
-        <p className={warn ? 'warn-text' : ''}>{text}</p>
+        <p className={warn ? 'warn-text' : ''}>
+          <a className="log-link" href="log" title="What the server read, each time it changed">
+            {text}
+          </a>
+        </p>
         {reading && <p className="hint">{reading}</p>}
         {live && <p className="hint">{live}</p>}
         {loadError && <p className="error-text">{loadError}</p>}

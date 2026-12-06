@@ -48,7 +48,10 @@ const page = (name: string) => {
 };
 
 describe('every fixture', () => {
-  const names = readdirSync(dir).map((f) => f.replace(/\.json$/, ''));
+  // log-*.json are /log responses, for test/log.test.tsx
+  const names = readdirSync(dir)
+    .filter((f) => !f.startsWith('log-'))
+    .map((f) => f.replace(/\.json$/, ''));
 
   it.each(names)('%s renders every section', (name) => {
     const { text, html } = page(name);

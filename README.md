@@ -30,6 +30,7 @@ The page has the same sections as the Mac popover and the Android app screen:
 - **Planned changes:** weekend closures, early closing dates, and holidays in the next two weeks, with how sure the times are and WSDOT's own words.
 - **Regular schedule and sources:** the weekly schedule as WSDOT posts it, and links to every page and alert the data comes from.
 - **Badge for your site:** builds the Markdown or HTML for the badge below.
+- **Log:** "Checked WSDOT at…" at the bottom links to [the log](https://andrewmacheret.com/projects/i5/log), which shows what the server read each time WSDOT posted something new: what changed for drivers, any problem that needs a look (like the two models disagreeing), each model's reading, and a diff of WSDOT's page. Older and Newer step through earlier runs, and `?run=` links to one.
 
 ![Travel times through the express lanes and the regular lanes, and the Cameras section open on the 16 express lane cameras](docs/travel-times-and-cameras.png)
 
@@ -59,10 +60,10 @@ It can't know about a closure WSDOT hasn't posted yet, like an emergency repair 
 
 ## How it works
 
-- `src/web` is the page (React and Vite), deployed to `s3://andrewmacheret.com/projects/i5`. It fetches `GET https://i5.andrewmacheret.com/status` and draws it.
+- `src/web` is the page (React and Vite), deployed to `s3://andrewmacheret.com/projects/i5`. It fetches `GET https://i5.andrewmacheret.com/status` and draws it. The log page (`log/index.html`, `src/web/Log.tsx`) fetches `GET /log` or `/log/<id>` and draws the server's review blocks, the same ones it emails.
 - `src/core` is copied from [i5-server-lambdas](https://github.com/andrewmacheret/i5-server-lambdas)' `src/core`. It turns the server's timeline into what the page shows at any moment (`snapshot.ts`, `trust.ts`), and draws the icon. Copy changes there to here.
 
-Tests render the page from real `/status` responses in `test/fixtures`, made by the server's code from saved copies of WSDOT's page: a normal day, a holiday, a new notice being read, a failed reading, WSDOT being down, the 2022 winter storm and Revive I-5's months of northbound.
+Tests render the page from real `/status` responses in `test/fixtures`, made by the server's code from saved copies of WSDOT's page: a normal day, a holiday, a new notice being read, a failed reading, WSDOT being down, the 2022 winter storm and Revive I-5's months of northbound. `log-disagree.json` is a `/log` response from when two models read a notice differently.
 
 ## Development
 

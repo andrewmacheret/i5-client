@@ -60,14 +60,17 @@ jobs:
       - name: Add base URL
         run: |
           sed -i '0,/<head>/s||<head>\n<base href="/projects/i5/">|' dist/index.html
+          sed -i '0,/<head>/s||<head>\n<base href="/projects/i5/log/">|' dist/log/index.html
           grep -L '<base href="/projects/i5/">' dist/index.html | (! grep .)
+          grep -L '<base href="/projects/i5/log/">' dist/log/index.html | (! grep .)
       # Everything under projects/i5 comes from this repo, so --delete is safe.
       # Files in assets/ have a content hash in their name, so they can be cached forever.
       - name: Upload website
         run: |
-          aws s3 sync dist "$S3_PATH" --delete --exclude 'assets/*' --exclude index.html --cache-control max-age=300
+          aws s3 sync dist "$S3_PATH" --delete --exclude 'assets/*' --exclude index.html --exclude log/index.html --cache-control max-age=300
           aws s3 sync dist/assets "$S3_PATH/assets" --delete --cache-control 'public, max-age=31536000, immutable'
           aws s3 cp dist/index.html "$S3_PATH/index.html" --cache-control no-cache
+          aws s3 cp dist/log/index.html "$S3_PATH/log/index.html" --cache-control no-cache
       - name: Invalidate CloudFront cache
         run: |
           aws cloudfront create-invalidation \
@@ -76,4 +79,5 @@ jobs:
       - name: Smoke test
         run: |
           curl -sSf https://andrewmacheret.com/projects/i5 | grep -q 'I-5 Express Lanes'
+          curl -sSf https://andrewmacheret.com/projects/i5/log | grep -q 'I-5 Express Lanes log'
           curl -sSf "$API_URL/status" | jq -e '.published.segments | length > 0'
